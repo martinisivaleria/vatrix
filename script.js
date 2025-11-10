@@ -1,4 +1,3 @@
-
 //setto il timer
 let startTime = null;
 let timerInterval = null;
@@ -79,15 +78,16 @@ function createMatrix() {
 
           setTimeout(() => {
             neighbor.classList.add('active');
-            // Controlla se tutte le celle sono colorate
-  const allColored = matrix.querySelectorAll('.cell.active').length === total;
-  if (allColored) stopTimer();
+
+            // Controlla se tutte le celle sono colorate, deve stare dentro setTimeout perchè se timeout non parte le celle non vengono colorate e allColored è sempre false
+            const allColored = matrix.querySelectorAll('.cell.active').length === total;
+            if (allColored) stopTimer();
           }, delay);
         }
       }
     }
-    
-    
+
+
   });
 
   //passo squareSize alla funzione che crea gli elementi fluttuanti
@@ -137,7 +137,7 @@ function animateFloatingSquare(sq, matrix, size) {
     let newY = y + dy;
 
     // rimbalzo ai bordi
-    if (newX < 0) {
+    if (newX < 0) { //estremo sx (è absolute rispetto a relative della matrice)
       newX = 0;
       dx = -dx;
     }
